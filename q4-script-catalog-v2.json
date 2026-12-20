@@ -1,0 +1,602 @@
+[
+  {
+    "id": "001",
+    "ru": "Сделать кофе",
+    "en": "Brew a coffee",
+    "op": "BREW"
+  },
+  {
+    "id": "002",
+    "ru": "Помыть посуду",
+    "en": "Wash the dishes",
+    "op": "WASH"
+  },
+  {
+    "id": "003",
+    "ru": "Помыть полы внизу",
+    "en": "Mop the downstairs floor",
+    "op": "MOP floor_main"
+  },
+  {
+    "id": "004",
+    "ru": "Помыть пол на втором этаже",
+    "en": "Mop the upstairs floor",
+    "op": "MOP floor_upper"
+  },
+  {
+    "id": "005",
+    "ru": "Помыть пол в ванной",
+    "en": "Mop the bathroom floor",
+    "op": "MOP floor_bath"
+  },
+  {
+    "id": "006",
+    "ru": "Застелить кровать в левой спальне",
+    "en": "Make the bed in the left bedroom",
+    "op": "FIX bed_left on"
+  },
+  {
+    "id": "007",
+    "ru": "Застелить кровать в правой спальне",
+    "en": "Make the bed in the right bedroom",
+    "op": "FIX bed_right on"
+  },
+  {
+    "id": "008",
+    "ru": "Пропылесосить пол вручную",
+    "en": "Vacuum the floor manually",
+    "op": "VACUUM"
+  },
+  {
+    "id": "009",
+    "ru": "Запустить робот-пылесос",
+    "en": "Run the robot vacuum",
+    "op": "ROBOVAC"
+  },
+  {
+    "id": "010",
+    "ru": "Включить стиральную машину",
+    "en": "Start the washing machine",
+    "op": "LAUNDRY"
+  },
+  {
+    "id": "011",
+    "ru": "Остановить стиральную машину",
+    "en": "Stop the washing machine",
+    "op": "WASHER_OFF"
+  },
+  {
+    "id": "012",
+    "ru": "Включить вентилятор",
+    "en": "Turn on the fan",
+    "op": "FAN 1"
+  },
+  {
+    "id": "013",
+    "ru": "Выключить вентилятор",
+    "en": "Turn off the fan",
+    "op": "FAN 0"
+  },
+  {
+    "id": "014",
+    "ru": "Включить очиститель воздуха",
+    "en": "Turn on the air purifier",
+    "op": "PURIFIER 1"
+  },
+  {
+    "id": "015",
+    "ru": "Выключить очиститель воздуха",
+    "en": "Turn off the air purifier",
+    "op": "PURIFIER 0"
+  },
+  {
+    "id": "016",
+    "ru": "Нарезать фрукт",
+    "en": "Slice the fruit",
+    "op": "CUT"
+  },
+  {
+    "id": "017",
+    "ru": "Приготовить фрукт на плите",
+    "en": "Cook the fruit on the stove",
+    "op": "COOK"
+  },
+  {
+    "id": "018",
+    "ru": "Поднять штангу",
+    "en": "Lift the barbell",
+    "op": "BAR 1"
+  },
+  {
+    "id": "019",
+    "ru": "Вернуть штангу на стойку",
+    "en": "Return the barbell to its rack",
+    "op": "BAR 0"
+  },
+  {
+    "id": "020",
+    "ru": "Настроить телескоп на 30 градусов",
+    "en": "Set the telescope to 30 degrees",
+    "op": "SCOPE 30"
+  },
+  {
+    "id": "021",
+    "ru": "Опустить телескоп до 15 градусов",
+    "en": "Lower the telescope to 15 degrees",
+    "op": "SCOPE 15"
+  },
+  {
+    "id": "022",
+    "ru": "Вернуть свободные руки",
+    "en": "Put down the object currently held",
+    "op": "STOW"
+  },
+  {
+    "id": "023",
+    "ru": "Подняться на второй этаж",
+    "en": "Go upstairs to the second floor",
+    "op": "UP"
+  },
+  {
+    "id": "024",
+    "ru": "Спуститься на первый этаж",
+    "en": "Go downstairs to the first floor",
+    "op": "DOWN"
+  },
+  {
+    "id": "025",
+    "ru": "Подойти к беговой дорожке",
+    "en": "Go to the treadmill",
+    "op": "GO Treadmill"
+  },
+  {
+    "id": "026",
+    "ru": "Подойти к столу в кабинете",
+    "en": "Go to the upstairs study desk",
+    "op": "GO Desk"
+  },
+  {
+    "id": "027",
+    "ru": "Сделать фото ванной",
+    "en": "Take a photo of the bathroom",
+    "op": "CAPTURE bathroom"
+  },
+  {
+    "id": "028",
+    "ru": "Сделать фото комнаты наверху",
+    "en": "Take a photo of the upstairs bedroom",
+    "op": "CAPTURE bed_left"
+  },
+  {
+    "id": "029",
+    "ru": "Подготовить кухню к завтраку",
+    "en": "Prepare the kitchen for breakfast",
+    "op": "WORK breakfast"
+  },
+  {
+    "id": "030",
+    "ru": "Убрать кухню после еды",
+    "en": "Clean the kitchen after eating",
+    "op": "WORK kitchen_finish"
+  },
+  {
+    "id": "031",
+    "ru": "Подготовить ванную к душу",
+    "en": "Prepare the bathroom for a shower",
+    "op": "WORK shower_prep"
+  },
+  {
+    "id": "032",
+    "ru": "Привести ванную в порядок после душа",
+    "en": "Tidy the bathroom after a shower",
+    "op": "WORK shower_finish"
+  },
+  {
+    "id": "033",
+    "ru": "Убрать ванную полностью",
+    "en": "Clean the whole bathroom",
+    "op": "WORK bath_full"
+  },
+  {
+    "id": "034",
+    "ru": "Сделать влажную уборку двух этажей",
+    "en": "Wet mop both floors of the house",
+    "op": "WORK mop_both"
+  },
+  {
+    "id": "035",
+    "ru": "Сделать полную уборку пола внизу",
+    "en": "Vacuum and then mop downstairs",
+    "op": "WORK floor_full"
+  },
+  {
+    "id": "036",
+    "ru": "Прибраться в обеих спальнях",
+    "en": "Tidy both bedrooms",
+    "op": "WORK beds_both"
+  },
+  {
+    "id": "037",
+    "ru": "Подготовить дом к ночи",
+    "en": "Prepare the house for the night",
+    "op": "WORK night"
+  },
+  {
+    "id": "038",
+    "ru": "Проветрить и освежить первый этаж",
+    "en": "Turn on fan and air purifier for downstairs",
+    "op": "WORK fresh"
+  },
+  {
+    "id": "039",
+    "ru": "Убрать инвентарь после тренировки",
+    "en": "Put the gym equipment back",
+    "op": "WORK gym"
+  },
+  {
+    "id": "040",
+    "ru": "Подготовить стол к чаю",
+    "en": "Set the table for tea",
+    "op": "WORK tea"
+  },
+  {
+    "id": "041",
+    "ru": "Убрать со стола после чая",
+    "en": "Clear the table after tea",
+    "op": "WORK tea_finish"
+  },
+  {
+    "id": "042",
+    "ru": "Подготовить рабочее место наверху",
+    "en": "Prepare the upstairs study and close storage",
+    "op": "WORK study"
+  },
+  {
+    "id": "043",
+    "ru": "Подготовить площадку для уборки",
+    "en": "Clear objects and prepare the floor for cleaning",
+    "op": "WORK prep_floor"
+  },
+  {
+    "id": "044",
+    "ru": "Разложить полотенце в ванной",
+    "en": "Unfold the bathroom towel",
+    "op": "FIX towel on"
+  },
+  {
+    "id": "045",
+    "ru": "Сложить полотенце в ванной",
+    "en": "Fold the bathroom towel",
+    "op": "FIX towel off"
+  },
+  {
+    "id": "046",
+    "ru": "Высушить пол внизу",
+    "en": "Dry the downstairs floor",
+    "op": "DRY floor_main"
+  },
+  {
+    "id": "047",
+    "ru": "Высушить пол наверху",
+    "en": "Dry the upstairs floor",
+    "op": "DRY floor_upper"
+  },
+  {
+    "id": "048",
+    "ru": "Высушить пол в ванной",
+    "en": "Dry the bathroom floor",
+    "op": "DRY floor_bath"
+  },
+  {
+    "id": "049",
+    "ru": "Протереть раковину в ванной",
+    "en": "Wipe the bathroom sink",
+    "op": "WIPE bath_tap"
+  },
+  {
+    "id": "050",
+    "ru": "Протереть кухонные полки",
+    "en": "Wipe the kitchen cabinet shelves",
+    "op": "WIPE kitchen_cabinet"
+  },
+  {
+    "id": "051",
+    "ru": "Протереть полки в ванной",
+    "en": "Wipe the bathroom cabinet",
+    "op": "WIPE bath_cabinet"
+  },
+  {
+    "id": "052",
+    "ru": "Протереть поддон душа",
+    "en": "Wipe the shower tray",
+    "op": "WIPE shower"
+  },
+  {
+    "id": "053",
+    "ru": "Протереть ванную тумбу снаружи",
+    "en": "Wipe the outside of the bathroom cabinet",
+    "op": "WIPE bath_cabinet_outer"
+  },
+  {
+    "id": "054",
+    "ru": "Полоскать и убрать губку",
+    "en": "Rinse the sponge and return it",
+    "op": "WORK sponge"
+  },
+  {
+    "id": "055",
+    "ru": "Помыть и убрать тарелку",
+    "en": "Wash and put away the plate",
+    "op": "WORK plate"
+  },
+  {
+    "id": "056",
+    "ru": "Просушить ванную и сложить полотенце",
+    "en": "Dry the bathroom and fold the towel",
+    "op": "WORK dry_towel"
+  },
+  {
+    "id": "057",
+    "ru": "Подготовить спальню слева ко сну",
+    "en": "Prepare the left bedroom for sleep",
+    "op": "WORK sleep_left"
+  },
+  {
+    "id": "058",
+    "ru": "Подготовить спальню справа ко сну",
+    "en": "Prepare the right bedroom for sleep",
+    "op": "WORK sleep_right"
+  },
+  {
+    "id": "059",
+    "ru": "Открыть шкаф и осмотреть полки",
+    "en": "Open and inspect the upstairs wardrobe shelves",
+    "op": "WORK inspect_wardrobe"
+  },
+  {
+    "id": "060",
+    "ru": "Открыть дверь ванной",
+    "en": "Open the bathroom door",
+    "op": "FIX bathroom on"
+  },
+  {
+    "id": "061",
+    "ru": "Закрыть дверь ванной",
+    "en": "Close the bathroom door",
+    "op": "FIX bathroom off"
+  },
+  {
+    "id": "062",
+    "ru": "Включить кран в ванной",
+    "en": "Turn on the bathroom tap",
+    "op": "FIX bath_tap on"
+  },
+  {
+    "id": "063",
+    "ru": "Выключить кран в ванной",
+    "en": "Turn off the bathroom tap",
+    "op": "FIX bath_tap off"
+  },
+  {
+    "id": "064",
+    "ru": "Включить душ",
+    "en": "Turn on the shower",
+    "op": "FIX shower on"
+  },
+  {
+    "id": "065",
+    "ru": "Выключить душ",
+    "en": "Turn off the shower",
+    "op": "FIX shower off"
+  },
+  {
+    "id": "066",
+    "ru": "Открыть крышку унитаза",
+    "en": "Open the toilet lid",
+    "op": "FIX toilet on"
+  },
+  {
+    "id": "067",
+    "ru": "Закрыть крышку унитаза",
+    "en": "Close the toilet lid",
+    "op": "FIX toilet off"
+  },
+  {
+    "id": "068",
+    "ru": "Открыть шкафчик в ванной",
+    "en": "Open the bathroom cabinet",
+    "op": "FIX bath_cabinet on"
+  },
+  {
+    "id": "069",
+    "ru": "Закрыть шкафчик в ванной",
+    "en": "Close the bathroom cabinet",
+    "op": "FIX bath_cabinet off"
+  },
+  {
+    "id": "070",
+    "ru": "Открыть кухонный шкаф",
+    "en": "Open the kitchen cabinet",
+    "op": "FIX kitchen_cabinet on"
+  },
+  {
+    "id": "071",
+    "ru": "Закрыть кухонный шкаф",
+    "en": "Close the kitchen cabinet",
+    "op": "FIX kitchen_cabinet off"
+  },
+  {
+    "id": "072",
+    "ru": "Открыть шкаф в спальне",
+    "en": "Open the bedroom wardrobe",
+    "op": "FIX wardrobe on"
+  },
+  {
+    "id": "073",
+    "ru": "Закрыть шкаф в спальне",
+    "en": "Close the bedroom wardrobe",
+    "op": "FIX wardrobe off"
+  },
+  {
+    "id": "074",
+    "ru": "Взять чашку",
+    "en": "Pick up the cup",
+    "op": "TAKE cup"
+  },
+  {
+    "id": "075",
+    "ru": "Перенести чашку на обеденный стол",
+    "en": "Bring the cup to the dining table",
+    "op": "DELIVER cup table"
+  },
+  {
+    "id": "076",
+    "ru": "Перенести чашку на кухонный остров",
+    "en": "Bring the cup to the kitchen island",
+    "op": "DELIVER cup island"
+  },
+  {
+    "id": "077",
+    "ru": "Перенести чашку на кухонную полку",
+    "en": "Bring the cup to the kitchen shelf",
+    "op": "DELIVER cup rack"
+  },
+  {
+    "id": "078",
+    "ru": "Перенести чашку в мойку",
+    "en": "Bring the cup to the kitchen sink",
+    "op": "DELIVER cup sink"
+  },
+  {
+    "id": "079",
+    "ru": "Перенести чашку на боковой край стола",
+    "en": "Bring the cup to the side of the table",
+    "op": "DELIVER cup rest"
+  },
+  {
+    "id": "080",
+    "ru": "Взять тарелку",
+    "en": "Pick up the plate",
+    "op": "TAKE plate"
+  },
+  {
+    "id": "081",
+    "ru": "Перенести тарелку на обеденный стол",
+    "en": "Bring the plate to the dining table",
+    "op": "DELIVER plate table"
+  },
+  {
+    "id": "082",
+    "ru": "Перенести тарелку на кухонный остров",
+    "en": "Bring the plate to the kitchen island",
+    "op": "DELIVER plate island"
+  },
+  {
+    "id": "083",
+    "ru": "Перенести тарелку на кухонную полку",
+    "en": "Bring the plate to the kitchen shelf",
+    "op": "DELIVER plate rack"
+  },
+  {
+    "id": "084",
+    "ru": "Перенести тарелку в мойку",
+    "en": "Bring the plate to the kitchen sink",
+    "op": "DELIVER plate sink"
+  },
+  {
+    "id": "085",
+    "ru": "Перенести тарелку на боковой край стола",
+    "en": "Bring the plate to the side of the table",
+    "op": "DELIVER plate rest"
+  },
+  {
+    "id": "086",
+    "ru": "Взять губку",
+    "en": "Pick up the sponge",
+    "op": "TAKE sponge"
+  },
+  {
+    "id": "087",
+    "ru": "Перенести губку на кухонный остров",
+    "en": "Bring the sponge to the kitchen island",
+    "op": "DELIVER sponge island"
+  },
+  {
+    "id": "088",
+    "ru": "Перенести губку на кухонную полку",
+    "en": "Bring the sponge to the kitchen shelf",
+    "op": "DELIVER sponge rack"
+  },
+  {
+    "id": "089",
+    "ru": "Перенести губку в мойку",
+    "en": "Bring the sponge to the kitchen sink",
+    "op": "DELIVER sponge sink"
+  },
+  {
+    "id": "090",
+    "ru": "Перенести губку на боковой край стола",
+    "en": "Bring the sponge to the side of the table",
+    "op": "DELIVER sponge rest"
+  },
+  {
+    "id": "091",
+    "ru": "Взять фрукт",
+    "en": "Pick up the fruit",
+    "op": "TAKE fruit"
+  },
+  {
+    "id": "092",
+    "ru": "Перенести фрукт на обеденный стол",
+    "en": "Bring the fruit to the dining table",
+    "op": "DELIVER fruit table"
+  },
+  {
+    "id": "093",
+    "ru": "Перенести фрукт на кухонный остров",
+    "en": "Bring the fruit to the kitchen island",
+    "op": "DELIVER fruit island"
+  },
+  {
+    "id": "094",
+    "ru": "Перенести фрукт на разделочную доску",
+    "en": "Bring the fruit to the cutting board",
+    "op": "DELIVER fruit board"
+  },
+  {
+    "id": "095",
+    "ru": "Перенести фрукт на рабочую поверхность у плиты",
+    "en": "Bring the fruit to the worktop beside the hob",
+    "op": "DELIVER fruit hob"
+  },
+  {
+    "id": "096",
+    "ru": "Взять ручной пылесос",
+    "en": "Pick up the stick vacuum",
+    "op": "TAKE vacuum"
+  },
+  {
+    "id": "097",
+    "ru": "Перенести ручной пылесос на зарядную стойку",
+    "en": "Bring the stick vacuum to its dock",
+    "op": "DELIVER vacuum dock"
+  },
+  {
+    "id": "098",
+    "ru": "Взять гантель",
+    "en": "Pick up the dumbbell",
+    "op": "TAKE dumbbell"
+  },
+  {
+    "id": "099",
+    "ru": "Перенести гантель на стойку в зале",
+    "en": "Bring the dumbbell to its gym stand",
+    "op": "DELIVER dumbbell dumbbell_home"
+  },
+  {
+    "id": "100",
+    "ru": "Осмотреть полки шкафчика в ванной",
+    "en": "Open and inspect the bathroom cabinet shelves",
+    "op": "WORK inspect_bath_cabinet"
+  }
+]
