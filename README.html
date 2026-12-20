@@ -1,6 +1,42 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ECHO / Policy Flat · LiberalMind</title><style>
 :root{color-scheme:light;--cream:#f8f6f1;--ink:#221e1a;--terracotta:#a3412b;--stroke:#ded8cd}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.63 system-ui,-apple-system,sans-serif}main{max-width:970px;margin:auto;padding:clamp(22px,6vw,75px)}header{border-bottom:1px solid var(--stroke);padding-bottom:32px;margin-bottom:32px}.tag{color:var(--terracotta);font:700 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em}h1{font-size:clamp(55px,10vw,112px);letter-spacing:-.08em;line-height:.98;margin:26px 0 0}em{color:var(--terracotta)}h2{font-size:clamp(25px,4vw,36px);line-height:1.10;letter-spacing:-.04em;margin:40px 0 13px}.lead{font-size:clamp(20px,4vw,29px);letter-spacing:-.03em}a{color:var(--terracotta);text-decoration-thickness:1.5px}nav{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}nav a{border:1px solid var(--stroke);border-radius:999px;padding:8px 14px;text-decoration:none;background:#fff9}pre,table{background:#fffcf6;border:1px solid var(--stroke);border-radius:14px;max-width:100%;overflow:auto}pre{padding:18px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}td{padding:12px;border-bottom:1px solid var(--stroke);overflow-wrap:anywhere}tr:first-child{font-weight:bold}tr:last-child td{border-bottom:none}footer{margin-top:42px;border-top:1px solid var(--stroke);padding-top:18px;color:var(--terracotta)}@media(max-width:500px){td{padding:8px}}
-</style><main><header><div class="tag">LiberalMind / Robotics lab · 01</div><h1>ECHO <em>Policy Flat.</em></h1></header><p class="lead">House 01 · 100 runnable simulation scenarios</p><p>A flat action catalog, not a trained checkpoint. This release contains all 100 fixed action entries used in the LiberalMind House 01 browser demo, with English and Russian labels, the simulator action runner, and optional direct commands for walking up to or inspecting named scene objects.</p><nav><a href="https://liberalmind.space/echo-demo/">Open House 01</a><a href="./q4-script-catalog-v2.json">Browse actions</a><a href="./README.md">Source README</a></nav><h2>What is included</h2><table><tr><td>File</td><td>Role</td></tr><tr><td>q4-script-catalog-v2.json</td><td>100 numbered entries, each with a stable ID, two titles and an executable scenario expression</td></tr><tr><td>q4-script-actions-v6-en.mjs</td><td>Scenario execution against the House 01 rig; includes joint motions, navigation, contact and scene-state checks</td></tr><tr><td>q4-run-utilities-v1-en.mjs</td><td>Direct object approach and inspection, bilingual prompt matching, handheld cleanup, and a few composite chores</td></tr><tr><td>inspect-policy.mjs</td><td>Dependency-free catalog inspection and integrity smoke check</td></tr><tr><td>SHA256SUMS.txt</td><td>Byte-level hashes for the included code and catalog</td></tr></table><h2>Try a scenario</h2><p>Open House 01 and enter a prompt under Run. For example, try Brew a coffee, Wash the dishes, Go to the guitar, or Clean up. A generic cleanup uses the handheld vacuum. The robot vacuum is a separate, explicit action.</p><p>For offline catalog inspection, use Node.js 20+:</p><pre><code>node inspect-policy.mjs --check
+</style><style>img{max-width:100%;height:auto}h1{font-size:clamp(34px,6vw,58px)}th{text-align:left;padding:12px}hr{border:0;border-top:1px solid #ded8cd;margin:26px 0}</style><main><p align="center"><a href="https://liberalmind.space/echo-demo/"><img src="./policy-flat-cover.svg" width="1000" alt="LiberalMind Robotics / ECHO Policy Flat / House 01 / 100 scenarios"></a></p>
+
+<h1>ECHO / Policy Flat</h1>
+<p><strong>House 01 · 100 runnable simulation scenarios</strong></p>
+<p>The action catalog behind LiberalMind’s two-story House 01 demo. It bundles 100 numbered, bilingual scenarios and the runner that moves ECHO through the house.</p>
+<p><a href="https://liberalmind.space/echo-demo/"><strong>Open House 01 ↗</strong></a> &nbsp;·&nbsp; <a href="./q4-script-catalog-v2.json">Browse the catalog</a> &nbsp;·&nbsp; <a href="./README.md">Repository README</a></p>
+
+<hr>
+<h2>01 / What’s inside</h2>
+<table>
+<thead><tr><th>File</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><code>q4-script-catalog-v2.json</code></td><td>100 stable IDs, English and Russian titles, and executable scenario expressions.</td></tr>
+<tr><td><code>q4-script-actions-v6-en.mjs</code></td><td>House 01 navigation, joint motion, contacts, and task-state changes.</td></tr>
+<tr><td><code>q4-run-utilities-v1-en.mjs</code></td><td>Named-object approach and inspection, bilingual prompt matching, handheld cleanup, and composite chores.</td></tr>
+<tr><td><code>inspect-policy.mjs</code></td><td>Dependency-free catalog inspector and integrity check.</td></tr>
+<tr><td><code>SHA256SUMS.txt</code></td><td>Checksums for the release code and catalog.</td></tr>
+</tbody>
+</table>
+
+<h2>02 / Run a scenario</h2>
+<p>Open House 01 and enter a prompt under <strong>Run</strong>. Try <code>Brew a coffee</code>, <code>Wash the dishes</code>, <code>Go to the guitar</code>, or <code>Clean up</code>. Generic cleanup uses the handheld vacuum. The robot vacuum is a separate action.</p>
+<p>To inspect the catalog offline, use Node.js 20+:</p>
+<pre><code>node inspect-policy.mjs --check
 node inspect-policy.mjs --list
-node inspect-policy.mjs 008
-</code></pre><p>The catalog can also be loaded as JSON without running any simulator. The browser runner needs House 01&#x27;s echoDirectRig, echoGroundRig, its two-floor navigation map, and its scene-specific object and contact APIs. This bundle does not provide a standalone 3D engine, a physical robot driver, hosted service credentials, or model weights.</p><h2>Control flow</h2><p>1. A direct object command can resolve a named target locally. Otherwise the deployed demo can ask Gemma Q4 to pick a scenario ID from the catalog.</p><p>2. The simulator runner handles paths, joint motions, object state and task-specific checks.</p><p>3. Camera stills and Gemma&#x27;s public observations are separate from the scripted motion. They are not a learned feedback controller.</p><p>4. Train is a bounded simulator rehearsal. It does not update model weights.</p><h2>Verification and limits</h2><p>The release smoke check validates 100 unique IDs and the separate handheld/robot-vacuum operations. Browser checks of the site covered representative cases, including cross-floor approach, handheld cleaning, return to dock, and selected household chores. These are not measurements of all 100 tasks, real hardware performance, or autonomous generalization. This package is independent of historical Grounded R3 weights and does not contain a VLA adapter. Use only in simulation.</p><p>LiberalMind · ECHO Research</p><footer>House 01 · Scenario policy release</footer></main></html>
+node inspect-policy.mjs 008</code></pre>
+<p>The JSON catalog can be read on its own. The motion runner needs the House 01 <code>echoDirectRig</code>, <code>echoGroundRig</code>, two-floor navigation map, and object/contact APIs. The bundle does not ship a 3D engine, physical robot driver, or model weights.</p>
+
+<h2>03 / From prompt to motion</h2>
+<ol>
+<li>The demo resolves a named-object command locally or asks Gemma Q4 to select a scenario ID.</li>
+<li>The House 01 runner executes the path and joint motions and checks scene state.</li>
+<li>Camera stills and Gemma’s observations are shown separately; they do not drive the scripted motion.</li>
+<li>Train rehearses a task in the simulator without updating weights.</li>
+</ol>
+
+<h2>04 / Verification &amp; limits</h2>
+<p>The smoke check covers 100 unique IDs and verifies that the handheld and robot vacuum are separate actions. Live browser checks covered representative cases, including cross-floor approach, handheld cleaning, and returning the vacuum to its dock. This is a scripted simulation catalog, not a learned checkpoint, VLA adapter, or physical-robot benchmark.</p>
+<hr>
+<p><strong>LiberalMind</strong> · ECHO Research</p></main></html>

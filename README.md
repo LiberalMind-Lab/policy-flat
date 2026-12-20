@@ -1,43 +1,40 @@
-# ECHO / Policy Flat
-### House 01 · 100 runnable simulation scenarios
+<p align="center"><a href="https://liberalmind.space/echo-demo/"><img src="./policy-flat-cover.svg" width="1000" alt="LiberalMind Robotics / ECHO Policy Flat / House 01 / 100 scenarios"></a></p>
 
-**A flat action catalog, not a trained checkpoint.** This release contains all 100 fixed action entries used in the LiberalMind House 01 browser demo, with English and Russian labels, the simulator action runner, and optional direct commands for walking up to or inspecting named scene objects.
+<h1>ECHO / Policy Flat</h1>
+<p><strong>House 01 · 100 runnable simulation scenarios</strong></p>
+<p>The action catalog behind LiberalMind’s two-story House 01 demo. It bundles 100 numbered, bilingual scenarios and the runner that moves ECHO through the house.</p>
+<p><a href="https://liberalmind.space/echo-demo/"><strong>Open House 01 ↗</strong></a> &nbsp;·&nbsp; <a href="./q4-script-catalog-v2.json">Browse the catalog</a> &nbsp;·&nbsp; <a href="./README.html">Full HTML edition</a></p>
 
-[Open House 01](https://liberalmind.space/echo-demo/) · [Open the styled HTML README](./README.html) · [Browse the 100 actions](./q4-script-catalog-v2.json)
+<hr>
+<h2>01 / What’s inside</h2>
+<table>
+<thead><tr><th>File</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><code>q4-script-catalog-v2.json</code></td><td>100 stable IDs, English and Russian titles, and executable scenario expressions.</td></tr>
+<tr><td><code>q4-script-actions-v6-en.mjs</code></td><td>House 01 navigation, joint motion, contacts, and task-state changes.</td></tr>
+<tr><td><code>q4-run-utilities-v1-en.mjs</code></td><td>Named-object approach and inspection, bilingual prompt matching, handheld cleanup, and composite chores.</td></tr>
+<tr><td><code>inspect-policy.mjs</code></td><td>Dependency-free catalog inspector and integrity check.</td></tr>
+<tr><td><code>SHA256SUMS.txt</code></td><td>Checksums for the release code and catalog.</td></tr>
+</tbody>
+</table>
 
-## What is included
-
-| File | Role |
-| --- | --- |
-| `q4-script-catalog-v2.json` | 100 numbered entries, each with a stable ID, two titles and an executable scenario expression |
-| `q4-script-actions-v6-en.mjs` | Scenario execution against the House 01 rig; includes joint motions, navigation, contact and scene-state checks |
-| `q4-run-utilities-v1-en.mjs` | Direct object approach and inspection, bilingual prompt matching, handheld cleanup, and a few composite chores |
-| `inspect-policy.mjs` | Dependency-free catalog inspection and integrity smoke check |
-| `SHA256SUMS.txt` | Byte-level hashes for the included code and catalog |
-
-## Try a scenario
-
-Open House 01 and enter a prompt under **Run**. For example, try `Brew a coffee`, `Wash the dishes`, `Go to the guitar`, or `Clean up`. A generic cleanup uses the handheld vacuum. The robot vacuum is a separate, explicit action.
-
-For offline catalog inspection, use Node.js 20+:
-
-```sh
-node inspect-policy.mjs --check
+<h2>02 / Run a scenario</h2>
+<p>Open House 01 and enter a prompt under <strong>Run</strong>. Try <code>Brew a coffee</code>, <code>Wash the dishes</code>, <code>Go to the guitar</code>, or <code>Clean up</code>. Generic cleanup uses the handheld vacuum. The robot vacuum is a separate action.</p>
+<p>To inspect the catalog offline, use Node.js 20+:</p>
+<pre><code>node inspect-policy.mjs --check
 node inspect-policy.mjs --list
-node inspect-policy.mjs 008
-```
+node inspect-policy.mjs 008</code></pre>
+<p>The JSON catalog can be read on its own. The motion runner needs the House 01 <code>echoDirectRig</code>, <code>echoGroundRig</code>, two-floor navigation map, and object/contact APIs. The bundle does not ship a 3D engine, physical robot driver, or model weights.</p>
 
-The catalog can also be loaded as JSON without running any simulator. The browser runner needs House 01's `echoDirectRig`, `echoGroundRig`, its two-floor navigation map, and its scene-specific object and contact APIs. This bundle does not provide a standalone 3D engine, a physical robot driver, hosted service credentials, or model weights.
+<h2>03 / From prompt to motion</h2>
+<ol>
+<li>The demo resolves a named-object command locally or asks Gemma Q4 to select a scenario ID.</li>
+<li>The House 01 runner executes the path and joint motions and checks scene state.</li>
+<li>Camera stills and Gemma’s observations are shown separately; they do not drive the scripted motion.</li>
+<li>Train rehearses a task in the simulator without updating weights.</li>
+</ol>
 
-## Control flow
-
-1. A direct object command can resolve a named target locally. Otherwise the deployed demo can ask Gemma Q4 to pick a scenario ID from the catalog.
-2. The simulator runner handles paths, joint motions, object state and task-specific checks.
-3. Camera stills and Gemma's public observations are separate from the scripted motion. They are not a learned feedback controller.
-4. Train is a bounded simulator rehearsal. It does not update model weights.
-
-## Verification and limits
-
-The release smoke check validates 100 unique IDs and the separate handheld/robot-vacuum operations. Browser checks of the site covered representative cases, including cross-floor approach, handheld cleaning, return to dock, and selected household chores. These are not measurements of all 100 tasks, real hardware performance, or autonomous generalization. This package is independent of historical Grounded R3 weights and does not contain a VLA adapter. Use only in simulation.
-
-**LiberalMind · ECHO Research**
+<h2>04 / Verification &amp; limits</h2>
+<p>The smoke check covers 100 unique IDs and verifies that the handheld and robot vacuum are separate actions. Live browser checks covered representative cases, including cross-floor approach, handheld cleaning, and returning the vacuum to its dock. This is a scripted simulation catalog, not a learned checkpoint, VLA adapter, or physical-robot benchmark.</p>
+<hr>
+<p><strong>LiberalMind</strong> · ECHO Research</p>
